@@ -3,311 +3,565 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Actividad 04 | SantiagoGasca</title>
-    <link rel="stylesheet" href="../Recursos/CSS/Styles.css">
-    <link rel="stylesheet" href="../Recursos/CSS/PF01.css">
-</head>
-<body class="pf01-page">
+    <title>Actividad 04 | Una página demasiado convincente | SantiagoGasca</title>
 
-    <header>
-        <nav>
-            <a href="../index.html" aria-label="Ir al inicio">SantiagoGasca</a>
-            <div>
-                <a href="../index.html">INICIO</a>
-                <a href="./index.html">PF01</a>
+    <link rel="stylesheet" href="../Recursos/CSS/Styles.css">
+    <link rel="stylesheet" href="../Recursos/CSS/Roadmap.css">
+
+    <style>
+        .lab-card-white {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(24, 33, 42, 0.10);
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 32px rgba(15, 23, 32, 0.06);
+            color: #18212a;
+        }
+        .lab-card-dark {
+            color: #eceff4 !important;
+            background: linear-gradient(145deg, rgba(16, 20, 26, 0.98), rgba(23, 28, 36, 0.98)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+        }
+        .lab-card-dark h2, .lab-card-dark h3 {
+            color: #f8fafc !important;
+        }
+        .lab-card-dark p, .lab-card-dark li {
+            color: #c5ced8 !important;
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .dark-point-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 14px;
+            padding: 20px;
+        }
+        .point-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #d8e1ea;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .evidence-card {
+            background: #f8fafc;
+            border: 1px solid rgba(24, 33, 42, 0.10);
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 18px;
+        }
+        .evidence-card h3 {
+            color: #1e293b;
+            margin: 0 0 10px 0;
+            font-size: 1.12rem;
+        }
+        .evidence-card figure {
+            margin: 14px 0 0 0;
+        }
+        .evidence-card img {
+            width: 100%;
+            max-width: 780px;
+            border-radius: 10px;
+            border: 1px solid rgba(24, 33, 42, 0.12);
+            cursor: zoom-in;
+            display: block;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .evidence-card img:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(15, 23, 32, 0.14);
+        }
+        .evidence-card figcaption {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .pf02-flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin: 16px 0 18px 0;
+        }
+        .pf02-flow span:not(.pf02-arrow) {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+        .pf02-arrow {
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .pf02-note {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-left: 3px solid #64748b;
+            border-radius: 10px;
+            background: rgba(100, 116, 139, 0.08);
+            color: #475569;
+            font-size: 0.94rem;
+            line-height: 1.65;
+        }
+        .pf02-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+        .pf02-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 46px;
+            padding: 0 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 750;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .pf02-button:hover {
+            transform: translateY(-3px);
+        }
+        .pf02-button-secondary {
+            border: 1px solid rgba(51, 65, 85, 0.25);
+            background: transparent;
+            color: #1e293b;
+        }
+        .pf02-button-secondary:hover {
+            border-color: #334155;
+            background: rgba(51, 65, 85, 0.06);
+        }
+
+        .pf02-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .lab-card-dark .pf02-nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+        .lab-card-dark .pf02-nav-link:hover {
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            color: #ffffff;
+        }
+        @media (max-width: 960px) {
+            .pf02-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 780px) {
+            .pf02-nav-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Modal para ampliar evidencias */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 12, 16, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .lightbox-modal.active {
+            display: flex;
+        }
+        .lightbox-box {
+            max-width: 960px;
+            width: 100%;
+            background: #141920;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 18px;
+            color: #f1f5f9;
+        }
+        .lightbox-box img {
+            width: 100%;
+            max-height: 72vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        .lightbox-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+        .lightbox-close {
+            background: rgba(255, 255, 255, 0.10);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 8px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body class="lab-page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-symbol">◈</span>
+                <span>SantiagoGasca</span>
+            </a>
+            <nav class="navigation" aria-label="Navegación principal">
+                <a href="../index.html">Inicio</a>
+                <a href="./index.html" aria-current="page">PF01</a>
                 <a href="../PF02/index.html">PF02</a>
                 <a href="../PF03/index.html">PF03</a>
-                <a href="../ENTREGA-FINAL/index.html">ENTREGA FINAL</a>
-            </div>
-        </nav>
+                <a href="../ROAD-TO-HALL-OF-FAME/index.html">Road to Hall of Fame</a>
+                <a href="../indice-portafolio.html" target="_blank" rel="noopener noreferrer">Índice-Portafolio</a>
+            </nav>
+        </div>
     </header>
 
+    <!-- ================= CONTENIDO ================= -->
     <main>
-        <section class="pf01-hero">
-            <div class="pf01-container">
-                <span class="pf01-kicker">PF01 · CNO IV WAP</span>
-                <h1>Una página demasiado convincente</h1>
+
+        <section class="lab-hero">
+            <div class="lab-container">
+                <span class="lab-kicker">
+                    PF01 · CNO IV WAP · ACTIVIDAD 04
+                </span>
+                <h1>
+                    Una página demasiado convincente
+                </h1>
                 <p>
-                    Actividad 04 · Evidencia académica presentada en HTML
-                    y acompañada del PDF original.
+                    Simulación de ingeniería social con Social-Engineer Toolkit (SET) en entorno aislado, análisis de vectores de phishing y controles de seguridad.
                 </p>
-
-                <div class="pf01-meta">
-                    <span class="pf01-chip">Gasca López Santiago Isaac - 184730</span>
-                    <span class="pf01-chip">UPSLP</span>
-                    <span class="pf01-chip">31 de agosto de 2026</span>
-                </div>
             </div>
         </section>
 
-        <section class="pf01-section">
-            <div class="pf01-container">
-                <div class="pf01-grid">
+        <section class="lab-section">
+            <div class="lab-container">
 
-                    <article class="pf01-card">
-                        <h2>Objetivo de la Actividad</h2>
-                        <p>
-                            Simular un ataque de ingeniería social mediante
-                            Social-Engineer Toolkit (SET) en un entorno de
-                            laboratorio aislado, evaluando la interacción con
-                            un formulario web ficticio para analizar el
-                            comportamiento del protocolo y determinar los
-                            principales vectores de riesgo asociados al phishing.
-                        </p>
-                    </article>
+                <!-- ================= INFORMACIÓN GENERAL (BLANCO) ================= -->
+                <article class="lab-card-white">
+                    <h2>Información General</h2>
+                    <p><strong>Alumno:</strong> Gasca López Santiago Isaac</p>
+                    <p><strong>Matrícula:</strong> 184730</p>
+                    <p><strong>Institución:</strong> UPSLP</p>
+                    <p><strong>Fecha:</strong> 31 de agosto de 2026</p>
+                    <p><strong>Materia:</strong> CNO IV WAP</p>
+                </article>
 
-                    <article class="pf01-card">
-                        <h2>Descripción del escenario</h2>
-                        <p>
-                            Una organización ficticia recibe reportes de
-                            empleados sobre un mensaje relacionado con la
-                            actualización de credenciales. El enlace conduce
-                            a un supuesto portal institucional. La página
-                            presenta usuario, contraseña y un mensaje de
-                            expiración de sesión.
-                        </p>
-                        <p>
-                            Nuestro escenario concreto: sustituimos la
-                            institución real por GameWorld, un portal ficticio
-                            de videojuegos.
-                        </p>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="pf01-section">
-            <div class="pf01-container">
-                <div class="pf01-card">
-                    <h2>Configuración del laboratorio</h2>
-                    <ul class="pf01-list">
-                        <li><strong>Sistema operativo:</strong> Kali Linux</li>
-                        <li><strong>Direccionamiento IP:</strong> 10.0.2.15</li>
-                        <li><strong>Herramientas:</strong> SET, Firefox</li>
-                        <li><strong>Website Attack Vectors</strong></li>
-                        <li><strong>Credential Harvester</strong></li>
-                        <li><strong>Sitio ficticio:</strong> GameWorld</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="pf01-section">
-            <div class="pf01-container">
-                <h2>Evidencias</h2>
-
-                <div class="pf01-card pf01-evidence">
-                    <h3>1. Creación de nuestro index.html</h3>
-                    <figure>
-                        <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-4.png"
-                             alt="Evidencia de la actividad correspondiente a la creación del index.html">
-                        <figcaption>Evidencia correspondiente a la página 4 del documento original.</figcaption>
-                    </figure>
-                </div>
-
-                <div class="pf01-card pf01-evidence">
-                    <h3>2. Acceder al setoolkit</h3>
-                    <p>
-                        Con la terminal de Kali Linux accedemos para realizar
-                        las pruebas de penetración enfocadas en ingeniería social.
-                    </p>
-                    <figure>
-                        <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-4.png"
-                             alt="Evidencia de acceso a setoolkit">
-                        <figcaption>La evidencia está documentada en la página 4 del PDF original.</figcaption>
-                    </figure>
-                </div>
-
-                <div class="pf01-card pf01-evidence">
-                    <h3>3. Configuración del ataque</h3>
-                    <p>Seleccionamos la opción 1)</p>
-                    <figure>
-                        <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-5.png"
-                             alt="Evidencia de configuración del ataque">
-                        <figcaption>Evidencia correspondiente a la página 5 del documento original.</figcaption>
-                    </figure>
-                </div>
-
-                <div class="pf01-card pf01-evidence">
-                    <h3>4. Website Attack Vector y Credential Harvester</h3>
-                    <p>
-                        Luego seleccionamos la opción 2) Website Attack Vector
-                        para posteriomente seleccionar la opción 3) Credential
-                        Harvester Attack Method
-                    </p>
-                    <figure>
-                        <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-5.png"
-                             alt="Evidencia de selección de Website Attack Vector y Credential Harvester">
-                        <figcaption>Evidencia correspondiente a la página 5 del documento original.</figcaption>
-                    </figure>
-                </div>
-
-                <div class="pf01-card pf01-evidence">
-                    <h3>5. Custom Import</h3>
-                    <p>Finalmente se selecciona la opción 3) Custom Import</p>
-                    <figure>
-                        <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-6.png"
-                             alt="Evidencia de selección de Custom Import">
-                        <figcaption>Evidencia correspondiente a la página 6 del documento original.</figcaption>
-                    </figure>
-                </div>
-
-                <div class="pf01-card pf01-evidence">
-                    <h3>6. Dirección IP</h3>
-                    <p>Se muestra nuestra IP</p>
-                    <figure>
-                        <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-6.png"
-                             alt="Evidencia de la dirección IP">
-                        <figcaption>Evidencia correspondiente a la página 6 del documento original.</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section class="pf01-section">
-            <div class="pf01-container">
-                <div class="pf01-card pf01-evidence">
-                    <h2>Simulación</h2>
-                    <p>
-                        En la terminal donde se ejecuta SET se muestra en tiempo
-                        real las capturas de datos
-                    </p>
-                    <figure>
-                        <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-7.png"
-                             alt="Evidencia de la simulación en la terminal">
-                        <figcaption>Evidencia correspondiente a la página 7 del documento original.</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section class="pf01-section">
-            <div class="pf01-container">
-                <div class="pf01-card">
-                    <h2>Flujo de captura de información</h2>
-                    <div class="pf01-flow" aria-label="Flujo de captura de información documentado">
-                        <span>Usuario</span>
-                        <span class="pf01-arrow">→</span>
-                        <span>Página GameWorld ficticia</span>
-                        <span class="pf01-arrow">→</span>
-                        <span>Formulario HTTP</span>
-                        <span class="pf01-arrow">→</span>
-                        <span>Servidor local<br>10.0.2.15:80</span>
-                        <span class="pf01-arrow">→</span>
-                        <span>SET</span>
-                        <span class="pf01-arrow">→</span>
-                        <span>Credential Harvester</span>
+                <!-- ================= OBJETIVO, ESCENARIO Y ENTORNO (OSCURO) ================= -->
+                <article class="lab-card-dark">
+                    <div class="section-heading" style="border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 12px; margin-bottom: 16px;">
+                        <span class="section-number" style="color: #cbd5e1;">I</span>
+                        <h2 style="color: #f8fafc; display: inline-block; margin: 0;">Objetivo, Escenario y Configuración del Laboratorio</h2>
                     </div>
 
-                    <div class="pf01-evidence">
+                    <div class="item-grid">
+                        <div class="dark-point-card">
+                            <span class="point-badge">Objetivo</span>
+                            <h3>Simulación y análisis</h3>
+                            <p>
+                                Simular un ataque de ingeniería social mediante Social-Engineer Toolkit (SET) en un entorno de laboratorio aislado, evaluando la interacción con un formulario web ficticio para analizar el comportamiento del protocolo y determinar los principales vectores de riesgo asociados al phishing.
+                            </p>
+                        </div>
+
+                        <div class="dark-point-card">
+                            <span class="point-badge">Escenario</span>
+                            <h3>Portal ficticio GameWorld</h3>
+                            <p>
+                                Una organización ficticia recibe reportes de empleados sobre un mensaje relacionado con la actualización de credenciales que conduce a un supuesto portal con campos de usuario, contraseña y aviso de expiración de sesión. En este laboratorio se sustituyó la institución por <strong>GameWorld</strong>, un portal ficticio de videojuegos.
+                            </p>
+                        </div>
+
+                        <div class="dark-point-card">
+                            <span class="point-badge">Entorno</span>
+                            <h3>Configuración del laboratorio</h3>
+                            <ul style="margin: 0; padding-left: 18px; line-height: 1.75;">
+                                <li><strong>Sistema operativo:</strong> Kali Linux</li>
+                                <li><strong>Direccionamiento IP:</strong> 10.0.2.15</li>
+                                <li><strong>Herramientas:</strong> SET, Firefox</li>
+                                <li><strong>Módulos:</strong> Website Attack Vectors · Credential Harvester</li>
+                                <li><strong>Sitio ficticio:</strong> GameWorld</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ================= EVIDENCIAS Y FLUJO (BLANCO) ================= -->
+                <article class="lab-card-white">
+                    <div class="section-heading">
+                        <span class="section-number">II</span>
+                        <h2>Evidencias, Simulación y Flujo de Captura</h2>
+                    </div>
+
+                    <div class="evidence-card">
+                        <h3>1. Creación de nuestro index.html</h3>
+                        <figure>
+                            <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-4.png"
+                                 alt="Evidencia de la actividad correspondiente a la creación del index.html"
+                                 onclick="abrirEvidencia(this)">
+                            <figcaption>Evidencia correspondiente a la página 4 del documento original.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="evidence-card">
+                        <h3>2. Acceder al setoolkit</h3>
+                        <p>
+                            Con la terminal de Kali Linux accedemos para realizar las pruebas de penetración enfocadas en ingeniería social.
+                        </p>
+                        <figure>
+                            <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-4.png"
+                                 alt="Evidencia de acceso a setoolkit"
+                                 onclick="abrirEvidencia(this)">
+                            <figcaption>La evidencia está documentada en la página 4 del PDF original.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="evidence-card">
+                        <h3>3. Configuración del ataque</h3>
+                        <p>Seleccionamos la opción 1)</p>
+                        <figure>
+                            <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-5.png"
+                                 alt="Evidencia de configuración del ataque"
+                                 onclick="abrirEvidencia(this)">
+                            <figcaption>Evidencia correspondiente a la página 5 del documento original.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="evidence-card">
+                        <h3>4. Website Attack Vector y Credential Harvester</h3>
+                        <p>
+                            Luego seleccionamos la opción 2) Website Attack Vector para posteriormente seleccionar la opción 3) Credential Harvester Attack Method.
+                        </p>
+                        <figure>
+                            <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-5.png"
+                                 alt="Evidencia de selección de Website Attack Vector y Credential Harvester"
+                                 onclick="abrirEvidencia(this)">
+                            <figcaption>Evidencia correspondiente a la página 5 del documento original.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="evidence-card">
+                        <h3>5. Custom Import</h3>
+                        <p>Finalmente se selecciona la opción 3) Custom Import.</p>
+                        <figure>
+                            <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-6.png"
+                                 alt="Evidencia de selección de Custom Import"
+                                 onclick="abrirEvidencia(this)">
+                            <figcaption>Evidencia correspondiente a la página 6 del documento original.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="evidence-card">
+                        <h3>6. Dirección IP</h3>
+                        <p>Se muestra nuestra IP.</p>
+                        <figure>
+                            <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-6.png"
+                                 alt="Evidencia de la dirección IP"
+                                 onclick="abrirEvidencia(this)">
+                            <figcaption>Evidencia correspondiente a la página 6 del documento original.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="evidence-card">
+                        <h3>7. Simulación en terminal</h3>
+                        <p>
+                            En la terminal donde se ejecuta SET se muestran en tiempo real las capturas de datos.
+                        </p>
+                        <figure>
+                            <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-7.png"
+                                 alt="Evidencia de la simulación en la terminal"
+                                 onclick="abrirEvidencia(this)">
+                            <figcaption>Evidencia correspondiente a la página 7 del documento original.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="evidence-card">
+                        <h3>8. Flujo de captura de información</h3>
+                        <div class="pf02-flow" aria-label="Flujo de captura de información documentado">
+                            <span>Usuario</span>
+                            <span class="pf02-arrow">→</span>
+                            <span>Página GameWorld ficticia</span>
+                            <span class="pf02-arrow">→</span>
+                            <span>Formulario HTTP</span>
+                            <span class="pf02-arrow">→</span>
+                            <span>Servidor local 10.0.2.15:80</span>
+                            <span class="pf02-arrow">→</span>
+                            <span>SET</span>
+                            <span class="pf02-arrow">→</span>
+                            <span>Credential Harvester</span>
+                        </div>
                         <figure>
                             <img src="../Recursos/Imagenes/Actividad04/evidencia-pagina-8.png"
-                                 alt="Diagrama del flujo de captura de información">
+                                 alt="Diagrama del flujo de captura de información"
+                                 onclick="abrirEvidencia(this)">
                             <figcaption>Evidencia correspondiente a la página 8 del documento original.</figcaption>
                         </figure>
                     </div>
-                </div>
-            </div>
-        </section>
+                </article>
 
-        <section class="pf01-section">
-            <div class="pf01-container">
-                <div class="pf01-card">
-                    <h2>Controles de seguridad propuestos</h2>
-                    <ol class="pf01-list">
+                <!-- ================= CONTROLES, CONCLUSIÓN Y REFERENCIAS (OSCURO) ================= -->
+                <article class="lab-card-dark">
+                    <div class="section-heading" style="border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 12px; margin-bottom: 16px;">
+                        <span class="section-number" style="color: #cbd5e1;">III</span>
+                        <h2 style="color: #f8fafc; display: inline-block; margin: 0;">Controles de Seguridad, Conclusión y Referencias</h2>
+                    </div>
+
+                    <h3>Controles de seguridad propuestos</h3>
+                    <ol style="padding-left: 20px; line-height: 1.75; margin-bottom: 22px;">
                         <li>Verificar la URL y el dominio antes de introducir credenciales.</li>
                         <li>
-                            Utilizar MFA: el uso de llaves físicas de seguridad
-                            o biométricas, inmuniza contra portales clonados,
-                            ya que la llave valida el nombre de dominio legitimo
-                            antes de firmar, su limitación es que requiere
-                            inversión en hardware y enrolamiento de usuarios.
+                            Utilizar MFA: el uso de llaves físicas de seguridad o biométricas inmuniza contra portales clonados, ya que la llave valida el nombre de dominio legítimo antes de firmar; su limitación es que requiere inversión en hardware y enrolamiento de usuarios.
                         </li>
                         <li>Usar gestores de contraseñas, que ayudan a detectar dominios incorrectos.</li>
                         <li>Capacitar periódicamente a los usuarios para reconocer ingeniería social.</li>
                         <li>No acceder a enlaces de actualización de contraseña desde correos sospechosos.</li>
                     </ol>
-                </div>
-            </div>
-        </section>
 
-        <section class="pf01-section">
-            <div class="pf01-container">
-                <div class="pf01-card">
-                    <h2>Conclusión</h2>
+                    <h3>Conclusión</h3>
+                    <p style="line-height: 1.7;">
+                        Con esta actividad pudimos comprobar de una manera práctica que una página web puede parecer completamente normal y aun así representar un riesgo para la seguridad de los usuarios. Al crear una página ficticia de videojuegos y utilizarla dentro de un entorno controlado con Kali Linux y SET, fue posible observar cómo una página aparentemente sencilla puede formar parte de un escenario de ingeniería social.
+                    </p>
+                    <p style="line-height: 1.7; margin-bottom: 22px;">
+                        Esto ayuda a entender que el phishing no depende únicamente de que una página tenga un diseño extraño, sino también de qué tan fácil es para una persona confiar en ella sin verificar su origen.
+                    </p>
+
+                    <h3>Referencias</h3>
+                    <p style="line-height: 1.65;">
+                        Cybersecurity and Infrastructure Security Agency. (s. f.). <em>Recognize and report phishing</em>. U.S. Department of Homeland Security. <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener noreferrer" style="color: #e2e8f0;">Consultar referencia</a>
+                    </p>
+                    <p style="line-height: 1.65;">
+                        Merritt, M., Hansche, S., Ellis, B., Nethery Snyder, J., Sanchez-Cherry, K., &amp; Walden, D. (2024). <em>Building a cybersecurity and privacy learning program (NIST Special Publication 800-50 Rev. 1)</em>. <a href="https://doi.org/10.6028/NIST.SP.800-50r1" target="_blank" rel="noopener noreferrer" style="color: #e2e8f0;">Consultar referencia</a>
+                    </p>
+                    <p style="line-height: 1.65;">
+                        Kennedy, D. (s. f.). <em>SET user manual</em>. TrustedSec. SET User Manual
+                    </p>
+                </article>
+
+                <!-- ================= DOCUMENTO PDF ORIGINAL (BLANCO) ================= -->
+                <article class="lab-card-white">
+                    <div class="section-heading">
+                        <span class="section-number">00</span>
+                        <h2>Documento original en PDF</h2>
+                    </div>
+
                     <p>
-                        Con esta actividad pudimos comprobar de una manera
-                        práctica que una página web puede parecer completamente
-                        normal y aun así representar un riesgo para la seguridad
-                        de los usuarios. Al crear una página ficticia de
-                        videojuegos y utilizarla dentro de un entorno controlado
-                        con Kali Linux y SET, fue posible observar cómo una
-                        página aparentemente sencilla puede formar parte de un
-                        escenario de ingeniería social.
+                        Consulte y descargue el reporte oficial en PDF correspondiente a la Actividad 04.
                     </p>
-                    <p>
-                        Esto ayuda a entender que el phishing no depende
-                        únicamente de que una página tenga un diseño extraño,
-                        sino también de qué tan fácil es para una persona confiar
-                        en ella sin verificar su origen.
-                    </p>
-                </div>
+
+                    <div class="pf02-actions">
+                        <a
+                            class="pf02-button pf02-button-secondary"
+                            href="../Recursos/PDF/Actividad04.pdf"
+                            download="Actividad04.pdf">
+                            Descargar PDF
+                        </a>
+
+                        <a
+                            class="pf02-button pf02-button-secondary"
+                            href="../Recursos/PDF/Actividad04.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Abrir PDF en otra pestaña
+                        </a>
+                    </div>
+
+                    <div class="pf02-note">
+                        El documento PDF se conserva como evidencia formal e íntegra de la actividad ejecutada.
+                    </div>
+                </article>
+
+                <!-- ================= NAVEGACIÓN PORTAFOLIO (OSCURO) ================= -->
+                <article class="lab-card-dark">
+                    <h2 style="color: #f8fafc; font-size: 1.5rem; margin-bottom: 12px;">· Conoce más acerca de mi portafolio</h2>
+                    <p style="color: #c5ced8; margin-bottom: 18px;">Desde esta sección puedes navegar rápidamente entre las distintas áreas y entregas de tu portafolio de seguridad informática.</p>
+
+                    <div class="pf02-nav-grid">
+                        <a class="pf02-nav-link" href="./index.html">← PF01 Index</a>
+                        <a class="pf02-nav-link" href="../index.html">Inicio</a>
+                        <a class="pf02-nav-link" href="../PF02/index.html">PF02 →</a>
+                        <a class="pf02-nav-link" href="../PF03/index.html">PF03</a>
+                        <a class="pf02-nav-link" href="../ROAD-TO-HALL-OF-FAME/index.html">Road to HoF</a>
+                    </div>
+                </article>
+
             </div>
         </section>
 
-        <section class="pf01-section">
-            <div class="pf01-container">
-                <div class="pf01-card">
-                    <h2>Referencias</h2>
-
-                    <p class="pf01-ref">
-                        Cybersecurity and Infrastructure Security Agency.
-                        (s. f.). <em>Recognize and report phishing</em>.
-                        U.S. Department of Homeland Security.
-                        <br>
-                        <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
-                           target="_blank" rel="noopener noreferrer">
-                            Consultar referencia
-                        </a>
-                    </p>
-
-                    <p class="pf01-ref">
-                        Merritt, M., Hansche, S., Ellis, B., Nethery Snyder, J.,
-                        Sanchez-Cherry, K., &amp; Walden, D. (2024).
-                        <em>Building a cybersecurity and privacy learning program
-                        (NIST Special Publication 800-50 Rev. 1)</em>.
-                        <br>
-                        <a href="https://doi.org/10.6028/NIST.SP.800-50r1"
-                           target="_blank" rel="noopener noreferrer">
-                            Consultar referencia
-                        </a>
-                    </p>
-
-                    <p class="pf01-ref">
-                        Kennedy, D. (s. f.). <em>SET user manual</em>.
-                        TrustedSec. SET User Manual
-                    </p>
-
-                    <a class="pf01-download" href="../Recursos/PDF/Actividad04.pdf" download>
-                        📄 Descargar PDF original
-                    </a>
-
-                    <br>
-
-                    <a class="pf01-back" href="./index.html">
-                        ← Volver a PF01
-                    </a>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <footer>
-        <div class="pf01-container">
-            <p>© 2026 SantiagoGasca · Portafolio de evidencias CNO IV WAP</p>
-        </div>
+    <footer class="site-footer">
+        <p>© 2026 Santiago Isaac Gasca López · Portafolio CNO IV · Seguridad Informática</p>
     </footer>
+
+    <div id="lightboxModal" class="lightbox-modal" onclick="cerrarPorFondo(event)">
+        <div class="lightbox-box">
+            <div class="lightbox-top">
+                <span id="lightboxCaption">Evidencia</span>
+                <button type="button" class="lightbox-close" onclick="cerrarEvidencia()">Cerrar ✕</button>
+            </div>
+            <img id="lightboxImg" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        function abrirEvidencia(img) {
+            const figure = img.closest("figure");
+            const caption = figure && figure.querySelector("figcaption")
+                ? figure.querySelector("figcaption").innerText
+                : img.alt;
+            document.getElementById("lightboxImg").src = img.src;
+            document.getElementById("lightboxImg").alt = img.alt;
+            document.getElementById("lightboxCaption").innerText = caption;
+            document.getElementById("lightboxModal").classList.add("active");
+        }
+        function cerrarEvidencia() {
+            document.getElementById("lightboxModal").classList.remove("active");
+        }
+        function cerrarPorFondo(event) {
+            if (event.target.id === "lightboxModal") cerrarEvidencia();
+        }
+    </script>
 
 </body>
 </html>

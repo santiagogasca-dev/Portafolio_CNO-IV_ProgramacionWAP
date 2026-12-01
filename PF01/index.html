@@ -3,82 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PF01 | SantiagoGasca</title>
-    <link rel="stylesheet" href="../Recursos/CSS/Styles.css">
-    <link rel="stylesheet" href="../Recursos/CSS/PF01.css">
-</head>
-<body class="pf01-page">
+    <title>PF01 · Parcial 01 | SantiagoGasca</title>
 
-    <header>
-        <nav>
-            <a href="../index.html" aria-label="Ir al inicio">SantiagoGasca</a>
-            <div>
-                <a href="../index.html">INICIO</a>
+    <link rel="stylesheet" href="../Recursos/CSS/Styles.css">
+    <link rel="stylesheet" href="../Recursos/CSS/Roadmap.css">
+
+    <style>
+        .lab-card-white {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(24, 33, 42, 0.10);
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 32px rgba(15, 23, 32, 0.06);
+            color: #18212a;
+        }
+        .lab-card-dark {
+            color: #eceff4 !important;
+            background: linear-gradient(145deg, rgba(16, 20, 26, 0.98), rgba(23, 28, 36, 0.98)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+        }
+        .lab-card-dark h2, .lab-card-dark h3 {
+            color: #f8fafc !important;
+        }
+        .lab-card-dark p, .lab-card-dark li {
+            color: #c5ced8 !important;
+        }
+
+        .pf01-meta-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .pf01-chip-item {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .activity-box {
+            background: #f8fafc;
+            border: 1px solid rgba(24, 33, 42, 0.10);
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 18px;
+        }
+        .activity-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #334155;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .activity-box h3 {
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+        }
+        .activity-box p {
+            color: #475569;
+            margin: 0 0 16px 0;
+            line-height: 1.65;
+        }
+
+        .pf02-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .pf02-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 750;
+            font-size: 0.94rem;
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .pf02-button:hover {
+            transform: translateY(-2px);
+        }
+        .pf02-button-primary {
+            border: 1px solid #1e293b;
+            background: #1e293b;
+            color: #f8fafc;
+        }
+        .pf02-button-primary:hover {
+            background: #0f172a;
+            border-color: #0f172a;
+        }
+        .pf02-button-secondary {
+            border: 1px solid rgba(51, 65, 85, 0.28);
+            background: transparent;
+            color: #1e293b;
+        }
+        .pf02-button-secondary:hover {
+            border-color: #334155;
+            background: rgba(51, 65, 85, 0.06);
+        }
+
+        .pf02-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .lab-card-dark .pf02-nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+        .lab-card-dark .pf02-nav-link:hover {
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            color: #ffffff;
+        }
+        @media (max-width: 960px) {
+            .pf02-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 780px) {
+            .pf02-nav-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body class="lab-page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-symbol">◈</span>
+                <span>SantiagoGasca</span>
+            </a>
+            <nav class="navigation" aria-label="Navegación principal">
+                <a href="../index.html">Inicio</a>
                 <a href="./index.html" aria-current="page">PF01</a>
                 <a href="../PF02/index.html">PF02</a>
                 <a href="../PF03/index.html">PF03</a>
-                <a href="../ENTREGA-FINAL/index.html">ENTREGA FINAL</a>
-            </div>
-        </nav>
+                <a href="../ROAD-TO-HALL-OF-FAME/index.html">Road to Hall of Fame</a>
+                <a href="../ENTREGA-FINAL/index.html">Entrega final</a>
+                <a href="../indice-portafolio.html" target="_blank" rel="noopener noreferrer">Índice-Portafolio</a>
+            </nav>
+        </div>
     </header>
 
+    <!-- ================= CONTENIDO ================= -->
     <main>
-        <section class="pf01-hero">
-            <div class="pf01-container">
-                <span class="pf01-kicker">Portafolio de evidencias · Parcial 01</span>
-                <h1>PF01</h1>
+
+        <section class="lab-hero">
+            <div class="lab-container">
+                <span class="lab-kicker">
+                    PORTAFOLIO DE EVIDENCIAS · PARCIAL 01
+                </span>
+                <h1>
+                    PF01
+                </h1>
                 <p>
                     Evidencias académicas del primer parcial de CNO IV WAP.
                 </p>
 
-                <div class="pf01-meta">
-                    <span class="pf01-chip">Santiago Isaac Gasca López</span>
-                    <span class="pf01-chip">SantiagoGasca</span>
-                    <span class="pf01-chip">UPSLP</span>
-                    <span class="pf01-chip">2026</span>
+                <div class="pf01-meta-chips">
+                    <span class="pf01-chip-item">Santiago Isaac Gasca López</span>
+                    <span class="pf01-chip-item">SantiagoGasca</span>
+                    <span class="pf01-chip-item">UPSLP</span>
+                    <span class="pf01-chip-item">2026</span>
                 </div>
             </div>
         </section>
 
-        <section class="pf01-section">
-            <div class="pf01-container">
-                <div class="pf01-card">
-                    <span class="pf01-kicker">Actividad disponible</span>
-                    <h2>Actividad 04 — Una página demasiado convincente</h2>
+        <section class="lab-section">
+            <div class="lab-container">
+
+                <!-- ================= ACTIVIDADES DISPONIBLES (BLANCO) ================= -->
+                <article class="lab-card-white">
+                    <div class="section-heading">
+                        <span class="section-number">01</span>
+                        <h2>Actividades y evidencias del Parcial 01</h2>
+                    </div>
+
                     <p>
-                        Simulación de un escenario de ingeniería social mediante
-                        Social-Engineer Toolkit (SET) en un entorno de laboratorio
-                        aislado.
+                        Accede a las evidencias disponibles en formato web y descarga sus documentos originales en PDF.
                     </p>
-                    <a class="pf01-download" href="./actividad04.html">
-                        Ver actividad en HTML →
-                    </a>
-                    <br>
-                    <a class="pf01-download" href="../Recursos/PDF/Actividad04.pdf" download>
-                        Descargar PDF original
-                    </a>
-                </div>
 
-                <!--
-                PLANTILLA PARA LAS SIGUIENTES ACTIVIDADES
+                    <div class="activity-box">
+                        <span class="activity-badge">Actividad disponible</span>
+                        <h3>Actividad 04 — Una página demasiado convincente</h3>
+                        <p>
+                            Simulación de un escenario de ingeniería social mediante Social-Engineer Toolkit (SET) en un entorno de laboratorio aislado.
+                        </p>
 
-                <div class="pf01-card" style="margin-top:18px;">
-                    <span class="pf01-kicker">Actividad 05</span>
-                    <h2>Nombre de la actividad</h2>
-                    <p>Descripción breve.</p>
-                    <a class="pf01-download" href="./actividad05.html">
-                        Ver actividad en HTML →
-                    </a>
-                </div>
-                -->
+                        <div class="pf02-actions">
+                            <a class="pf02-button pf02-button-primary" href="./actividad04.html">
+                                Ver actividad →
+                            </a>
+                            <a class="pf02-button pf02-button-secondary" href="../Recursos/PDF/Actividad04.pdf" download="Actividad04.pdf">
+                                Descargar PDF original
+                            </a>
+                        </div>
+                    </div>
+
+                    <!--
+                    PLANTILLA PARA LAS SIGUIENTES ACTIVIDADES
+
+                    <div class="activity-box">
+                        <span class="activity-badge">Actividad XX</span>
+                        <h3>Nombre de la actividad</h3>
+                        <p>Descripción breve.</p>
+                        <div class="pf02-actions">
+                            <a class="pf02-button pf02-button-primary" href="./actividadXX.html">
+                                Ver actividad en HTML →
+                            </a>
+                        </div>
+                    </div>
+                    -->
+                </article>
+
+                <!-- ================= NAVEGACIÓN PORTAFOLIO (OSCURO) ================= -->
+                <article class="lab-card-dark">
+                    <h2 style="color: #f8fafc; font-size: 1.5rem; margin-bottom: 12px;">· Conoce más acerca de mi portafolio</h2>
+                    <p style="color: #c5ced8; margin-bottom: 18px;">Desde esta sección puedes navegar rápidamente entre las distintas áreas y entregas de tu portafolio de seguridad informática.</p>
+
+                    <div class="pf02-nav-grid">
+                        <a class="pf02-nav-link" href="../index.html">← Inicio</a>
+                        <a class="pf02-nav-link" href="../PF02/index.html">PF02 →</a>
+                        <a class="pf02-nav-link" href="../PF03/index.html">PF03</a>
+                        <a class="pf02-nav-link" href="../ROAD-TO-HALL-OF-FAME/index.html">Road to HoF</a>
+                        <a class="pf02-nav-link" href="../ENTREGA-FINAL/index.html">Entrega final</a>
+                        <a class="pf02-nav-link" href="../indice-portafolio.html" target="_blank" rel="noopener noreferrer">Índice-Portafolio ↗</a>
+                    </div>
+                </article>
+
             </div>
         </section>
+
     </main>
 
-    <footer>
-        <div class="pf01-container">
-            <p>© 2026 SantiagoGasca · Portafolio de evidencias CNO IV WAP</p>
-        </div>
+    <footer class="site-footer">
+        <p>© 2026 SantiagoGasca · Portafolio de evidencias CNO IV WAP</p>
     </footer>
 
 </body>
