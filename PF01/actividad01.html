@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 01 | Análisis en grupo de un ciberataque real y su impacto empresarial | SantiagoGasca</title>
+
+    <link rel="stylesheet" href="../Recursos/CSS/Styles.css">
+    <link rel="stylesheet" href="../Recursos/CSS/Roadmap.css">
+
+    <style>
+        .lab-card-white {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(24, 33, 42, 0.10);
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 32px rgba(15, 23, 32, 0.06);
+            color: #18212a;
+        }
+        .lab-card-dark {
+            color: #eceff4 !important;
+            background: linear-gradient(145deg, rgba(16, 20, 26, 0.98), rgba(23, 28, 36, 0.98)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+        }
+        .lab-card-dark h2, .lab-card-dark h3 {
+            color: #f8fafc !important;
+        }
+        .lab-card-dark p, .lab-card-dark li {
+            color: #c5ced8 !important;
+        }
+
+        .pf02-meta-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .pf02-chip-item {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .dark-point-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 14px;
+            padding: 20px;
+        }
+        .point-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #d8e1ea;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .evidence-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 18px;
+        }
+        .evidence-card figure {
+            margin: 12px 0 0 0;
+        }
+        .evidence-card img {
+            width: 100%;
+            max-width: 820px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            cursor: zoom-in;
+            display: block;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .evidence-card img:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+        .evidence-card figcaption {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #c5ced8;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+        .analysis-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+        }
+        .analysis-table th,
+        .analysis-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(24, 33, 42, 0.12);
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.55;
+        }
+        .analysis-table th {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .pf02-note {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-left: 3px solid #64748b;
+            border-radius: 10px;
+            background: rgba(100, 116, 139, 0.08);
+            color: #475569;
+            font-size: 0.94rem;
+            line-height: 1.65;
+        }
+
+        .pf02-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+        .pf02-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 46px;
+            padding: 0 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 750;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .pf02-button:hover {
+            transform: translateY(-3px);
+        }
+        .pf02-button-secondary {
+            border: 1px solid rgba(51, 65, 85, 0.25);
+            background: transparent;
+            color: #1e293b;
+        }
+        .pf02-button-secondary:hover {
+            border-color: #334155;
+            background: rgba(51, 65, 85, 0.06);
+        }
+
+        .pf02-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .lab-card-dark .pf02-nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+        .lab-card-dark .pf02-nav-link:hover {
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            color: #ffffff;
+        }
+        @media (max-width: 960px) {
+            .pf02-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 780px) {
+            .pf02-nav-grid { grid-template-columns: 1fr; }
+        }
+
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 12, 16, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .lightbox-modal.active {
+            display: flex;
+        }
+        .lightbox-box {
+            max-width: 960px;
+            width: 100%;
+            background: #141920;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 18px;
+            color: #f1f5f9;
+        }
+        .lightbox-box img {
+            width: 100%;
+            max-height: 72vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        .lightbox-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+        .lightbox-close {
+            background: rgba(255, 255, 255, 0.10);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 8px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body class="lab-page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-symbol">◈</span>
+                <span>SantiagoGasca</span>
+            </a>
+            <nav class="navigation" aria-label="Navegación principal">
+                <a href="../index.html">Inicio</a>
+                <a href="./index.html" aria-current="page">PF01</a>
+                <a href="../PF02/index.html">PF02</a>
+                <a href="../PF03/index.html">PF03</a>
+                <a href="../ROAD-TO-HALL-OF-FAME/index.html">Road to Hall of Fame</a>
+                <a href="../ENTREGA-FINAL/index.html">Entrega final</a>
+                <a href="../indice-portafolio.html" target="_blank" rel="noopener noreferrer">Índice-Portafolio</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= CONTENIDO ================= -->
+    <main>
+
+        <section class="lab-hero">
+            <div class="lab-container">
+                <span class="lab-kicker">
+                    PF01 · CNO IV PROGRAMACIÓN WAP · ACTIVIDAD 01
+                </span>
+                <h1>
+                    Análisis en grupo de un ciberataque real y su impacto empresarial
+                </h1>
+                <p>
+                    Estudio de caso sobre el ataque de ransomware DarkSide a Colonial Pipeline (mayo de 2021): contexto, técnica, modelo CIA, cálculo económico y recomendaciones.
+                </p>
+
+                <div class="pf02-meta-chips">
+                    <span class="pf02-chip-item">Equipo 1 · UPSLP</span>
+                    <span class="pf02-chip-item">14 de agosto de 2026</span>
+                    <span class="pf02-chip-item">Mtro. Servando López Contreras</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="lab-section">
+            <div class="lab-container">
+
+                <!-- ================= INFORMACIÓN GENERAL E INTRODUCCIÓN (BLANCO) ================= -->
+                <article class="lab-card-white">
+                    <div class="section-heading">
+                        <span class="section-number">01</span>
+                        <h2>Información General e Introducción</h2>
+                    </div>
+
+                    <p><strong>Institución:</strong> Universidad Politécnica de San Luis Potosí (UPSLP)</p>
+                    <p><strong>Asignatura:</strong> CNO IV Programación WAP</p>
+                    <p><strong>Docente:</strong> Mtro. Servando López Contreras</p>
+                    <p><strong>Fecha:</strong> 14 de agosto del 2026</p>
+                    <p><strong>Integrantes:</strong> Santiago Isaac Gasca López (184730), Andrea Morúa Bravo (185548), Isaac Elihu Ríos de la Tejera (184642), Luis Arturo Rocha Zarazúa (185050), Miguel Ángel Salazar Martínez (183833) y Edgar Alejandro Valerio Sánchez (185348).</p>
+
+                    <div class="pf02-note">
+                        <strong>Introducción:</strong> El reporte analiza a profundidad el incidente de ciberseguridad sufrido por Colonial Pipeline en mayo de 2021, uno de los compromisos de infraestructura crítica más significativos. Se abordan el contexto general, la tabla técnica del ataque, la evaluación de impacto bajo el modelo CIA/CID, el cálculo del costo total del incidente, las lecciones aprendidas y recomendaciones, así como la conclusión y referencias.
+                    </div>
+                </article>
+
+                <!-- ================= LÍNEA DEL TIEMPO Y CONTEXTO GENERAL (OSCURO) ================= -->
+                <article class="lab-card-dark">
+                    <div class="section-heading" style="border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 12px; margin-bottom: 16px;">
+                        <span class="section-number" style="color: #cbd5e1;">02</span>
+                        <h2 style="color: #f8fafc; display: inline-block; margin: 0;">Línea del Tiempo y Contexto General</h2>
+                    </div>
+
+                    <p>
+                        El ataque contra Colonial Pipeline ocurrió el 7 de mayo de 2021 en Estados Unidos. La compañía opera un sistema de 8,850 km que suministra el 45% del combustible de la Costa Este y decidió suspender preventivamente sus operaciones tras la intrusión en sus sistemas de TI.
+                    </p>
+                    <p>
+                        Entre los antecedentes y factores que facilitaron el ataque destacan el uso de una cuenta VPN antigua comprometida sin autenticación multifactorial (MFA), una deficiente gestión de cuentas inactivas, la convergencia riesgosa entre IT y OT, y una preparación insuficiente para contingencias (lo que derivó en sanciones de la PHMSA).
+                    </p>
+
+                    <div class="evidence-card">
+                        <h3 style="color: #f8fafc; margin-top: 0;">Figura 1. Línea de tiempo del ciberataque a Colonial Pipeline</h3>
+                        <figure>
+                            <img src="../Recursos/Imagenes/Actividad01/linea-del-tiempo-colonial-pipeline.png"
+                                 alt="Línea de tiempo del ciberataque a Colonial Pipeline 2021-2024"
+                                 onclick="abrirEvidencia(this)">
+                            <figcaption>Cronología del incidente de Colonial Pipeline (2021–2024). Haz clic sobre la imagen para ampliarla.</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+                <!-- ================= TABLA TÉCNICA DEL ATAQUE (BLANCO) ================= -->
+                <article class="lab-card-white">
+                    <div class="section-heading">
+                        <span class="section-number">03</span>
+                        <h2>Tabla Técnica del Ataque</h2>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="analysis-table">
+                            <thead>
+                                <tr>
+                                    <th>Elemento</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Tipo de ataque</strong></td>
+                                    <td>Ransomware con doble extorsión (cifrado de archivos y exfiltración de aproximadamente 100 GB de datos corporativos).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Actor o grupo atacante</strong></td>
+                                    <td>DarkSide (modelo Ransomware-as-a-Service / RaaS, ejecutado por un afiliado).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Vector de entrada</strong></td>
+                                    <td>Acceso remoto mediante credenciales vulneradas de una cuenta VPN heredada (acceso inicial reportado desde el 29 de abril de 2021).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Vulnerabilidad explotada</strong></td>
+                                    <td>Falta de autenticación multifactorial (MFA) en el acceso VPN y reutilización/permanencia de credenciales sin uso activo.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Etapas del ataque (MITRE ATT&amp;CK)</strong></td>
+                                    <td>Acceso inicial (cuenta VPN comprometedora), exfiltración (~100 GB de datos) e impacto (cifrado de equipos y sistemas).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sistemas o servicios comprometidos</strong></td>
+                                    <td>Sistema de facturación y red de TI; apagado preventivo y suspensión de operaciones en tecnología operativa (OT) por falta de visibilidad y temor de propagación.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Duración del incidente</strong></td>
+                                    <td>5 días de paralización operativa (del 7 de mayo al 12 de mayo de 2021).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mecanismos de detección y respuesta</strong></td>
+                                    <td>Aislamiento de red, notificación al FBI, solicitud de aislamiento del servidor con datos robados y contratación de FireEye Mandiant para respuesta a incidentes.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- ================= EVALUACIÓN DE IMPACTO CIA (OSCURO) ================= -->
+                <article class="lab-card-dark">
+                    <div class="section-heading" style="border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 12px; margin-bottom: 16px;">
+                        <span class="section-number" style="color: #cbd5e1;">04</span>
+                        <h2 style="color: #f8fafc; display: inline-block; margin: 0;">Evaluación de Impacto (Modelo CIA / Tríada CID)</h2>
+                    </div>
+
+                    <div class="item-grid">
+                        <div class="dark-point-card">
+                            <span class="point-badge">Confidencialidad</span>
+                            <h3>Exfiltración de datos</h3>
+                            <p>
+                                Se exfiltraron cerca de 100 GB de datos corporativos como palanca de doble extorsión; posteriormente el FBI gestionó el aislamiento del servidor donde se alojaban.
+                            </p>
+                        </div>
+
+                        <div class="dark-point-card">
+                            <span class="point-badge">Integridad</span>
+                            <h3>Cifrado y bloqueo en TI</h3>
+                            <p>
+                                Múltiples sistemas y equipos de TI —incluido el sistema de facturación— fueron cifrados por DarkSide, quedando bloqueados e inoperables.
+                            </p>
+                        </div>
+
+                        <div class="dark-point-card">
+                            <span class="point-badge">Disponibilidad</span>
+                            <h3>Paro operativo y escasez</h3>
+                            <p>
+                                El cierre preventivo de OT detuvo el transporte de 2.5 millones de barriles diarios (45% del suministro de la Costa Este), provocando compras de pánico, alza de precios y multas regulatorias.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ================= CÁLCULO DEL COSTO TOTAL (BLANCO) ================= -->
+                <article class="lab-card-white">
+                    <div class="section-heading">
+                        <span class="section-number">05</span>
+                        <h2>Cálculo del Costo Total del Ciberataque</h2>
+                    </div>
+
+                    <p>
+                        Indicadores base tomados en el reporte (7 de mayo de 2021): Tipo de cambio <strong>$19.9223 MXN/USD</strong> (BANXICO), precio del barril <strong>$64.96 USD</strong> (FRED) y cotización de Bitcoin <strong>$57,373.88 USD</strong> (FRED).
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="analysis-table">
+                            <thead>
+                                <tr>
+                                    <th>Tipo de costo</th>
+                                    <th>Descripción y cálculo</th>
+                                    <th>Estimación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Pérdidas operativas</strong></td>
+                                    <td>2,500,000 barriles/día × $64.96 USD = $162,400,000 USD/día × $19.9223 = $3,235,381,520 MXN/día × 5 días inhábiles.</td>
+                                    <td>$16,176,907,600.00 MXN</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Daños reputacionales</strong></td>
+                                    <td>Estimación de 15 a 30 millones de USD por impacto en confianza pública y desabasto ($30,000,000 × $19.9223 MXN).</td>
+                                    <td>$597,669,000.00 MXN</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Costos técnicos</strong></td>
+                                    <td>Inversión reportada en sistemas de TI en un periodo de 5 años ($200,000,000 USD × $19.9223 MXN).</td>
+                                    <td>$3,985,860,000.00 MXN</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Costos legales / regulatorios</strong></td>
+                                    <td>Multa propuesta por PHMSA ($986,400 USD × $19.9223 MXN).</td>
+                                    <td>$18,894,309.32 MXN</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pago de rescate / extorsión</strong></td>
+                                    <td>Pago de $4,400,000 USD ($87,658,120 MXN) menos 63.7 BTC recuperados por EE. UU. ($3,654,716.156 USD / $70,254,608.67 MXN).</td>
+                                    <td>$17,403,511.33 MXN netos</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total estimado (Tabla 4)</strong></td>
+                                    <td>Suma de las partidas calculadas en pesos mexicanos.</td>
+                                    <td><strong>$16,217,788,949.65 MXN aprox.</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="analysis-table">
+                            <thead>
+                                <tr>
+                                    <th>Concepto (Tabla 5)</th>
+                                    <th>Monto estimado (USD)</th>
+                                    <th>Relación / Impacto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Presupuesto anual de ciberseguridad</td>
+                                    <td>$4.0 – $6.0 MDP</td>
+                                    <td>Representa ~12% del gasto anual en TI</td>
+                                </tr>
+                                <tr>
+                                    <td>Costo total del incidente (5 días de paro)</td>
+                                    <td>$30.4 MDP</td>
+                                    <td>6 veces el presupuesto anual de seguridad</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- ================= LECCIONES, CONCLUSIÓN Y REFERENCIAS (OSCURO) ================= -->
+                <article class="lab-card-dark">
+                    <div class="section-heading" style="border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 12px; margin-bottom: 16px;">
+                        <span class="section-number" style="color: #cbd5e1;">06</span>
+                        <h2 style="color: #f8fafc; display: inline-block; margin: 0;">Lecciones Aprendidas, Conclusión y Referencias</h2>
+                    </div>
+
+                    <h3>Lecciones aprendidas y recomendaciones</h3>
+                    <ul style="padding-left: 20px; line-height: 1.75; margin-bottom: 20px;">
+                        <li><strong>Segmentación IT/OT y visibilidad ICS:</strong> Evitar redes entrelazadas y combatir la "ceguera técnica" auditando entornos industriales.</li>
+                        <li><strong>Gestión de acceso y cuentas obsoletas:</strong> Exigir MFA y deshabilitar perfiles VPN inactivos o heredados.</li>
+                        <li><strong>Resiliencia operativa y respaldos:</strong> Contar con planes de contingencia, cierre/reinicio probados y respaldos verificados, sin depender de un solo sistema de facturación para operar.</li>
+                        <li><strong>Gobernanza y contexto regional:</strong> Elevar el riesgo cibernético a nivel directivo, notificar oportunamente a autoridades y aplicar segmentación estricta (VLANs, ACLs) y formación de talento en ciberseguridad.</li>
+                    </ul>
+
+                    <h3>Conclusión</h3>
+                    <p style="line-height: 1.7; margin-bottom: 20px;">
+                        El ataque a Colonial Pipeline evidenció que no hace falta comprometer directamente los sistemas físicos para paralizar una infraestructura crítica: el compromiso de TI y el secuestro de la facturación bastaron para detener el suministro energético regional. El incidente consolidó la ciberseguridad como un tema estratégico de gobernanza corporativa y continuidad de negocio.
+                    </p>
+
+                    <h3>Referencias</h3>
+                    <p style="line-height: 1.65;">Brumfield, C. (2021, May 10). <em>Colonial Pipeline shutdown highlights need for better OT cybersecurity practices</em>. CSO Online. https://www.csoonline.com/article/570705/colonial-pipeline-shutdown-highlights-need-for-better-ot-cybersecurity-practices.html</p>
+                    <p style="line-height: 1.65;">CISA. (2023, May 7). <em>The Attack on Colonial Pipeline: What We've Learned &amp; What We've Done Over the Past Two Years</em>. https://www.cisa.gov/news-events/news/attack-colonial-pipeline-what-weve-learned-what-weve-done-over-past-two-years</p>
+                    <p style="line-height: 1.65;">PHMSA. (2022). <em>Enforcement Action Details: 32022026NOPV</em>. U.S. Department of Transportation. https://primis.phmsa.dot.gov/enforcement-data/case/32022026NOPV</p>
+                    <p style="line-height: 1.65;">Helman, C. (2021, May 10). <em>FBI: Colonial Pipeline Hacked By 'Apolitical' Group DarkSide</em>. Forbes.</p>
+                    <p style="line-height: 1.65;">Kelly, M. L. (2021, June 3). <em>The Colonial Pipeline CEO Explains The Decision To Pay Hackers $4.4 Million Ransom</em>. NPR.</p>
+                    <p style="line-height: 1.65;">Lakshmanan, R. (2021, June 7; 2022, May 10). <em>The Hacker News</em>.</p>
+                    <p style="line-height: 1.65;">Nikolay Pankov. (2021, May 17). <em>El ataque de ransomware a Colonial Pipeline</em>. Blog Oficial de Kaspersky.</p>
+                    <p style="line-height: 1.65;">Riquelme, R. (2019, November 14; 2026, June 15). <em>El Economista</em>.</p>
+                    <p style="line-height: 1.65;">Threat, C. (2024). <em>How Ransomware Adversaries Reacted to the DarkSide Attack</em>. CrowdStrike.</p>
+                </article>
+
+                <!-- ================= DOCUMENTO PDF ORIGINAL (BLANCO) ================= -->
+                <article class="lab-card-white">
+                    <div class="section-heading">
+                        <span class="section-number">00</span>
+                        <h2>Documento original en PDF</h2>
+                    </div>
+
+                    <p>
+                        Consulte y descargue el reporte oficial en PDF correspondiente a la Actividad 01.
+                    </p>
+
+                    <div class="pf02-actions">
+                        <a
+                            class="pf02-button pf02-button-secondary"
+                            href="../Recursos/PDF/Equipo1-act01.pdf"
+                            download="Equipo1-act01.pdf">
+                            Descargar PDF
+                        </a>
+
+                        <a
+                            class="pf02-button pf02-button-secondary"
+                            href="../Recursos/PDF/Equipo1-act01.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Abrir PDF en otra pestaña
+                        </a>
+                    </div>
+
+                    <div class="pf02-note">
+                        Recuerda guardar tu archivo PDF como <code>Equipo1-act01.pdf</code> dentro de <code>Recursos/PDF/</code> (o ajustar la ruta si lo guardas con otro nombre).
+                    </div>
+                </article>
+
+                <!-- ================= NAVEGACIÓN PORTAFOLIO (OSCURO) ================= -->
+                <article class="lab-card-dark">
+                    <h2 style="color: #f8fafc; font-size: 1.5rem; margin-bottom: 12px;">· Conoce más acerca de mi portafolio</h2>
+                    <p style="color: #c5ced8; margin-bottom: 18px;">Desde esta sección puedes navegar rápidamente entre las distintas áreas y entregas de tu portafolio de seguridad informática.</p>
+
+                    <div class="pf02-nav-grid">
+                        <a class="pf02-nav-link" href="./index.html">← PF01 Index</a>
+                        <a class="pf02-nav-link" href="../index.html">Inicio</a>
+                        <a class="pf02-nav-link" href="../PF02/index.html">PF02 →</a>
+                        <a class="pf02-nav-link" href="../PF03/index.html">PF03</a>
+                        <a class="pf02-nav-link" href="../ROAD-TO-HALL-OF-FAME/index.html">Road to HoF</a>
+                        <a class="pf02-nav-link" href="../ENTREGA-FINAL/index.html">Entrega final</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Santiago Isaac Gasca López · Portafolio CNO IV · Seguridad Informática</p>
+    </footer>
+
+    <div id="lightboxModal" class="lightbox-modal" onclick="cerrarPorFondo(event)">
+        <div class="lightbox-box">
+            <div class="lightbox-top">
+                <span id="lightboxCaption">Evidencia</span>
+                <button type="button" class="lightbox-close" onclick="cerrarEvidencia()">Cerrar ✕</button>
+            </div>
+            <img id="lightboxImg" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        function abrirEvidencia(img) {
+            const figure = img.closest("figure");
+            const caption = figure && figure.querySelector("figcaption")
+                ? figure.querySelector("figcaption").innerText
+                : img.alt;
+            document.getElementById("lightboxImg").src = img.src;
+            document.getElementById("lightboxImg").alt = img.alt;
+            document.getElementById("lightboxCaption").innerText = caption;
+            document.getElementById("lightboxModal").classList.add("active");
+        }
+        function cerrarEvidencia() {
+            document.getElementById("lightboxModal").classList.remove("active");
+        }
+        function cerrarPorFondo(event) {
+            if (event.target.id === "lightboxModal") cerrarEvidencia();
+        }
+    </script>
+
+</body>
+</html>
